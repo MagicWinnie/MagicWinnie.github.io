@@ -107,7 +107,7 @@ def build_home():
       <p class="role">Software engineer</p>
       <h1>Dmitrii <span>Okoneshnikov</span></h1>
       <div class="intro-details">
-        <p class="intro-copy">I develop distributed payment services for digital banking. My projects include autonomous aircraft, a compiler, and tools for investigating changes in business data.</p>
+        <p class="intro-copy">I develop distributed payment services using Java, Spring Boot, and Apache Kafka, with previous experience building Python backend systems. My projects span autonomous robotics, compiler engineering, digital twins, and applied AI.</p>
         <div class="intro-note">
           <p>Novosibirsk, Russia<br>Open to international relocation</p>
         </div>
@@ -306,7 +306,7 @@ def build_research():
       <article class="entry" id="thesis">
         <p class="eyebrow">Bachelor’s thesis · Innopolis University · 2026</p>
         <h2>Automated Anomaly Explanation in Business Intelligence Dashboards Using Self-Hosted Large Language Models</h2>
-        <p>I helped build a dashboard prototype that detects anomalies in time series, ranks contributing segments, and uses locally hosted language models. We evaluated 15 cases using real and synthetic data.</p>
+        <p>I designed the dashboard architecture and built the Python pipeline for detecting anomalies in time series, ranking contributing segments, and generating explanations with locally hosted language models. We evaluated 15 cases using real and synthetic data.</p>
         <ul class="link-list research-links">{links([("Read the case study", "projects/anomaly-explanation/")], arrow=True)}</ul>
       </article>
       <article class="entry" id="food-recognition">

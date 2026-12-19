@@ -23,7 +23,10 @@ PROJECTS = [
         ],
         result="We evaluated 15 cases across four real business datasets and two synthetic scenarios. The contribution rankings identify changes associated with an anomaly. Establishing causality requires further investigation.",
         stack=["Python", "FastAPI", "Jinja2", "STL-ESD", "Isolation Forest", "Ollama"],
-        links=[("Bachelor’s thesis summary", "../../research.html#thesis")],
+        links=[
+            ("Source code on GitHub", "https://github.com/MagicWinnie/LLMDashboardThesis"),
+            ("Bachelor’s thesis summary", "../../research.html#thesis"),
+        ],
     ),
     dict(
         slug="multi-uav-fire-detection", title="Fire Detection & Mapping with Two UAVs",
@@ -42,7 +45,7 @@ PROJECTS = [
         links=[("Official results and event coverage", FIRE_RESULTS), ("Host university article", "https://new.guap.ru/pubs/24529"), ("Award details", "../../awards.html#fire")],
     ),
     dict(
-        slug="compilulki", title="Compilulki",
+        slug="compilulki", title="Compilulki — C++ and LLVM-Based Compiler",
         category="Systems Engineering", year="2024", context="Innopolis University · Compiler Construction",
         summary="A C++ compiler for an object oriented language, from handwritten parsing to native executables.",
         problem="For a compiler construction course, we built a compiler for the object oriented language O. The project covered the path from reading source files to producing a native executable.",
