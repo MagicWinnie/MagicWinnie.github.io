@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Autonomous warehouse inventory using rangefinder navigation, graph mapping, and QR recognition.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/warehouse-inventory-uav/">
+  <link rel="stylesheet" href="../../index.css">
+  <title>Warehouse Inventory UAV · Dmitrii Okoneshnikov</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/" aria-current="location">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <article class="case-study">
+      <header class="page-intro">
+        <a class="back-link" href="../">← All projects</a>
+        <p class="eyebrow">Robotics <span aria-hidden="true">·</span> 2023</p>
+        <h1>Warehouse Inventory UAV</h1>
+        <p class="lede">Autonomous warehouse inventory using rangefinder navigation, graph mapping, and QR recognition.</p>
+        <p class="context">NTO Flying Robotics · iUAV_TEAM</p>
+      </header>
+      <div class="case-layout">
+        <div class="reading">
+          <section><h2>Problem</h2><p>The aircraft needed to explore unfamiliar corridors, collect inventory identifiers from QR codes, and find its way back.</p></section>
+          <section><h2>Architecture</h2><p>Rangefinder data supports wall following and position correction, while an adjacency graph represents explored corridors. Computer vision reads inventory codes, and procedural Gazebo layouts make it possible to test different warehouse configurations.</p>
+            <figure class="flow">
+              <figcaption>System overview</figcaption>
+              <ol><li>Rangefinder and camera</li><li>Corridor navigation</li><li>Graph map and inventory</li><li>Return and reporting</li></ol>
+            </figure>
+          </section>
+          <section><h2>My contributions</h2>
+            <ul><li>Led the team of four and built navigation and mapping using rangefinder data.</li><li>Helped plan routes for exploration and find the shortest way back. Implemented QR code recognition.</li><li>Built procedural simulation tooling and contributed to mission execution and automated reporting.</li></ul>
+          </section>
+          <section><h2>Results and scope</h2><p>iUAV_TEAM won the university track. The host university reported that the organizers expanded the map during the final, making optimization a focus for the team.</p></section>
+          
+        </div>
+        <aside class="case-aside">
+          <div class="panel"><h2>Technology stack</h2><ul class="technology-list"><li>Python</li><li>ROS</li><li>Clover</li><li>OpenCV</li><li>Gazebo</li><li>PX4</li></ul></div>
+          <div class="panel"><h2>Related links</h2><ul class="related"><li><a href="https://ntcontest.ru/about/news/Podvedeny-itogi-finala-studtreka-NTO-po-profilyu-Letayushchaya-robototekhnika/">Official competition results</a></li><li><a href="https://new.guap.ru/pubs/11583">Host university coverage</a></li><li><a href="../../awards.html#warehouse">Award details</a></li></ul></div>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

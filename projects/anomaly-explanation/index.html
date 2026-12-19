@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A BI dashboard that explains unexpected KPI changes using statistical analysis and locally hosted language models.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/anomaly-explanation/">
+  <link rel="stylesheet" href="../../index.css">
+  <title>Automated Anomaly Explanation · Dmitrii Okoneshnikov</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/" aria-current="location">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <article class="case-study">
+      <header class="page-intro">
+        <a class="back-link" href="../">← All projects</a>
+        <p class="eyebrow">Backend &amp; Applied AI <span aria-hidden="true">·</span> 2025–2026</p>
+        <h1>Automated Anomaly Explanation</h1>
+        <p class="lede">A BI dashboard that explains unexpected KPI changes using statistical analysis and locally hosted language models.</p>
+        <p class="context">Innopolis University · Bachelor’s thesis</p>
+      </header>
+      <div class="case-layout">
+        <div class="reading">
+          <section><h2>Problem</h2><p>A dashboard can flag a KPI spike or drop, leaving analysts to find which segments drove it. We built a prototype that detects unusual changes, ranks contributing segments, and turns the results into an explanation an analyst can inspect.</p></section>
+          <section><h2>Architecture</h2><p>A FastAPI and Jinja2 dashboard runs STL-ESD and Isolation Forest over time series. Contribution analysis ranks business segments, and Ollama generates explanations from the results. Analysts can also use explanations built from templates, compare results, and export the underlying data as JSON.</p>
+            <figure class="flow">
+              <figcaption>System overview</figcaption>
+              <ol><li>KPI time series</li><li>Anomaly detection</li><li>Segment contributions</li><li>Explanation</li></ol>
+            </figure>
+          </section>
+          <section><h2>My contributions</h2>
+            <ul><li>Designed the architecture and built the Python pipeline from data analysis through to the dashboard.</li><li>Implemented and compared anomaly detection methods and developed the segment contribution analysis.</li><li>Integrated locally hosted models and added explanations from templates, visualizations, and JSON export.</li></ul>
+          </section>
+          <section><h2>Results and scope</h2><p>We evaluated 15 cases across four real business datasets and two synthetic scenarios. The contribution rankings identify changes associated with an anomaly. Establishing causality requires further investigation.</p></section>
+          
+        </div>
+        <aside class="case-aside">
+          <div class="panel"><h2>Technology stack</h2><ul class="technology-list"><li>Python</li><li>FastAPI</li><li>Jinja2</li><li>STL-ESD</li><li>Isolation Forest</li><li>Ollama</li></ul></div>
+          <div class="panel"><h2>Related links</h2><ul class="related"><li><a href="../../research.html#thesis">Bachelor’s thesis summary</a></li></ul></div>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

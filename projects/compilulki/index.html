@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A C++ compiler for an object oriented language, from handwritten parsing to native executables.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/compilulki/">
+  <link rel="stylesheet" href="../../index.css">
+  <title>Compilulki · Dmitrii Okoneshnikov</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/" aria-current="location">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <article class="case-study">
+      <header class="page-intro">
+        <a class="back-link" href="../">← All projects</a>
+        <p class="eyebrow">Systems Engineering <span aria-hidden="true">·</span> 2024</p>
+        <h1>Compilulki</h1>
+        <p class="lede">A C++ compiler for an object oriented language, from handwritten parsing to native executables.</p>
+        <p class="context">Innopolis University · Compiler Construction</p>
+      </header>
+      <div class="case-layout">
+        <div class="reading">
+          <section><h2>Problem</h2><p>For a compiler construction course, we built a compiler for the object oriented language O. The project covered the path from reading source files to producing a native executable.</p></section>
+          <section><h2>Architecture</h2><p>A handwritten lexer and recursive descent parser produce an abstract syntax tree. Semantic passes check types and symbols, and AST passes simplify code before the compiler emits LLVM IR. LLVM handles native code generation.</p>
+            <figure class="flow">
+              <figcaption>System overview</figcaption>
+              <ol><li>O source</li><li>Lexer and parser</li><li>Semantic analysis and AST</li><li>LLVM IR and executable</li></ol>
+            </figure>
+          </section>
+          <section><h2>My contributions</h2>
+            <ul><li>Helped write AST passes for unreachable code, constant conditions, and unused variables.</li><li>Extended semantic checks for compound expressions, inheritance, method overloads, and constructors.</li><li>Built interactive token and AST visualization tools and contributed to diagnostics, the compiler driver, and test automation.</li></ul>
+          </section>
+          <section><h2>Results and scope</h2><p>The course compiler generates native executables for the language O. The visualization tools expose the token stream and AST for debugging. The implementation’s scope is the course language.</p></section>
+          
+        </div>
+        <aside class="case-aside">
+          <div class="panel"><h2>Technology stack</h2><ul class="technology-list"><li>C++</li><li>LLVM</li><li>Python</li><li>CMake</li><li>Graphviz</li><li>Flet</li></ul></div>
+          <div class="panel"><h2>Related links</h2><ul class="related"><li><a href="https://github.com/MagicWinnie/IU_Compilulki_Compiler">Source code on GitHub</a></li></ul></div>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

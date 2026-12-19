@@ -147,7 +147,13 @@ function runner() {
             alert("Upload an image!");
         } else if (extFile == "jpg" || extFile == "jpeg" || extFile == "png")
         {
-            let mat = cv.imread(imgElement);
+            // Match the original 320 × 240 preview limit at every viewport size.
+            const scale = Math.min(1, 320 / imgElement.naturalWidth, 240 / imgElement.naturalHeight);
+            const source = document.createElement('canvas');
+            source.width = Math.max(1, Math.round(imgElement.naturalWidth * scale));
+            source.height = Math.max(1, Math.round(imgElement.naturalHeight * scale));
+            source.getContext('2d').drawImage(imgElement, 0, 0, source.width, source.height);
+            let mat = cv.imread(source);
 
             let hsv = new cv.Mat();
             cv.cvtColor(mat, hsv, cv.COLOR_RGB2HSV);

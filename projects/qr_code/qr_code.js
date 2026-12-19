@@ -5,7 +5,7 @@ const QrResult = document.getElementById('qr-result');
 function setResult(label, result) {
     console.log(result.data);
     label.textContent = result.data;
-    label.style.color = 'teal';
+    label.style.color = 'var(--accent)';
     clearTimeout(label.highlightTimeout);
     label.highlightTimeout = setTimeout(() => label.style.color = 'inherit', 100);
 }

@@ -1,78 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function (m, e, t, r, i, k, a) {
-            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
-            m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-        })
-            (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-        ym(75234805, "init", {
-            clickmap: true,
-            trackLinks: true,
-            accurateTrackBounce: true
-        });
-    </script>
-    <noscript>
-        <div><img src="https://mc.yandex.ru/watch/75234805" style="position:absolute; left:-9999px;" alt="" /></div>
-    </noscript>
-    <!-- /Yandex.Metrika counter -->
-
-    <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Overpass" type="text/css" charset="utf-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Dmitriy Okoneshnikov</title>
-    <script type="text/javascript">
-        function betweenTwoDates() {
-            var birthday = new Date("2004-08-10");
-            var today = new Date();
-            var diff = -1;
-            
-            if (today.getMonth() < birthday.getMonth())
-                diff = today.getUTCFullYear() - birthday.getUTCFullYear() - 1;
-            else if (today.getMonth() == birthday.getMonth() && today.getDay() < birthday.getDay())
-                diff = today.getUTCFullYear() - birthday.getUTCFullYear() - 1;
-            else
-                diff = today.getUTCFullYear() - birthday.getUTCFullYear();
-
-            var out = diff.toString() + " y.o. student at Innopolis University.";
-            document.getElementById("about").innerHTML = out;
-        }
-        window.onload = betweenTwoDates;
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dmitrii Okoneshnikov, software engineer working on backend services and distributed systems. Selected work in robotics, applied AI, and systems engineering.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/">
+  <link rel="stylesheet" href="index.css">
+  <title>Dmitrii Okoneshnikov · Backend &amp; Distributed Systems</title>
 </head>
-
 <body>
-    <div class="navbar">
-        <a href="index.html">Home</a>
-        <div class="dropdown">
-            <button class="dropbtn">Projects</button>
-            <div class="dropdown-content">
-                <a href="projects/hsv_selection/hsv_selection.html">HSV Selection</a>
-                <a href="projects/aruco_generation/aruco_generation.html">Aruco Generation</a>
-                <a href="projects/qr_code/qr_code.html">QR Code</a>
-                <a href="projects/food_recognition/FoodRecognition.html">Food Recognition</a>
-                <!-- <a href="tools/image_morphing/image_morphing.html">Image Morphing</a> -->
-            </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="./" aria-current="page">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="projects/">Projects</a><a href="experience.html">Experience</a><a href="awards.html">Awards</a><a href="research.html">Research</a><a href="tools.html">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <header class="home-intro">
+      <p class="role">Software engineer</p>
+      <h1>Dmitrii <span>Okoneshnikov</span></h1>
+      <div class="intro-details">
+        <p class="intro-copy">I develop distributed payment services for digital banking. My projects include autonomous aircraft, a compiler, and tools for investigating changes in business data.</p>
+        <div class="intro-note">
+          <p>Novosibirsk, Russia<br>Open to international relocation</p>
         </div>
-    </div>
-    <h2>About: </h2>
-    <div class="info">
-        <p>I am Dmitriy Okoneshnikov.</p>
-        <p id="about"></p>
-        <p>I live in Innopolis, Russia.</p>
-        <p>Love programming.</p>
-    </div>
-    <h2>Contacts: </h2>
-
-    <a href="https://vk.com/okoneshdmitriy" class="fa fa-vk"></a>
-    <a href="https://t.me/okonesh_dmitriy" class="fa fa-telegram"></a>
-    <a href="https://github.com/MagicWinnie" class="fa fa-github"></a>
-    <a href="mailto:d.okoneshnikov@proton.me" class="fa fa-envelope"></a>
+      </div>
+    </header>
+    <section aria-labelledby="selected">
+      <div class="section-head">
+        <h2 id="selected">Selected projects</h2>
+        <a href="projects/">All projects <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="project-index" role="list">
+    <li class="project-row">
+      <a href="projects/anomaly-explanation/" aria-labelledby="anomaly-explanation-title">
+        <div class="project-meta"><span>2025–2026</span><span>Backend &amp; Applied AI</span></div>
+        <div class="project-text">
+          <h3 id="anomaly-explanation-title">Automated Anomaly Explanation</h3>
+          <p>A BI dashboard that explains unexpected KPI changes using statistical analysis and locally hosted language models.</p>
+        </div>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li class="project-row">
+      <a href="projects/multi-uav-fire-detection/" aria-labelledby="multi-uav-fire-detection-title">
+        <div class="project-meta"><span>2025</span><span>Robotics</span></div>
+        <div class="project-text">
+          <h3 id="multi-uav-fire-detection-title">Fire Detection &amp; Mapping with Two UAVs</h3>
+          <p>Two autonomous UAVs and a web ground station for mapping simulated fire detections.</p>
+        </div>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li class="project-row">
+      <a href="projects/compilulki/" aria-labelledby="compilulki-title">
+        <div class="project-meta"><span>2024</span><span>Systems Engineering</span></div>
+        <div class="project-text">
+          <h3 id="compilulki-title">Compilulki</h3>
+          <p>A C++ compiler for an object oriented language, from handwritten parsing to native executables.</p>
+        </div>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li class="project-row">
+      <a href="projects/metacampus-polytech/" aria-labelledby="metacampus-polytech-title">
+        <div class="project-meta"><span>2023</span><span>Backend &amp; Digital Twins</span></div>
+        <div class="project-text">
+          <h3 id="metacampus-polytech-title">MetaCampus Polytech</h3>
+          <p>A campus digital twin backend that connects building models with rooms, inventory, and facilities data.</p>
+        </div>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+    </li></ul>
+    </section>
+  </main>
 </body>
+</html>

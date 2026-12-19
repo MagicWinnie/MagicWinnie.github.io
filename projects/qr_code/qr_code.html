@@ -1,42 +1,46 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="qr_code.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Overpass" type="text/css" charset="utf-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Dmitriy Okoneshnikov</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the QR code in an image from your clipboard.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/qr_code/qr_code.html">
+  <link rel="stylesheet" href="../../index.css">
+  <title>QR Code Scanner · Dmitrii Okoneshnikov</title>
 </head>
-
 <body>
-    <div class="navbar">
-        <a href="../../index.html">Home</a>
-        <div class="dropdown">
-            <button class="dropbtn">Projects</button>
-            <div class="dropdown-content">
-                <a href="../hsv_selection/hsv_selection.html">HSV Selection</a>
-                <a href="../aruco_generation/aruco_generation.html">Aruco Generation</a>
-                <a href="qr_code.html">QR Code</a>
-                <a href="../food_recognition/FoodRecognition.html">Food Recognition</a>
-                <!-- <a href="../image_morphing/image_morphing.html">Image Morphing</a> -->
-            </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html" aria-current="location">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
     </div>
-    <h3>QR Code scanner from clipboard</h3>
-    <h4 id="loading_text">This scanner uses QR Scanner by nimiq, wait while it loads.</h4>
-    <div class="container" id="paste_area">
-        <div>
-            <div>Press <kbd class="key">Ctrl</kbd> + <kbd class="key">V</kbd> in this window.</div>
-            <img class="preview" id="preview"/>
+  </header>
+  <main id="main" class="page" tabindex="-1"><a class="back-link" href="../../tools.html">← Engineering tools</a>
+    <header class="page-intro">
+      <h1>QR Code Scanner</h1>
+      <p class="lede">Read the QR code in an image from your clipboard.</p>
+    </header>
+    <div class="tool-workspace qr-tool">
+      <section class="tool-panel">
+        <h2>Clipboard image</h2>
+        <div id="paste_area" class="paste-area">
+          <p>Copy an image with a QR code, then paste it on this page.</p>
+          <p><kbd>Ctrl</kbd> + <kbd>V</kbd> or <kbd>⌘</kbd> + <kbd>V</kbd></p>
+          <img id="preview" alt="Pasted image">
         </div>
-    </div>
-    <div class="qr-result-container">
-        <b>Detected QR code: &nbsp;&nbsp;</b>
-        <span id="qr-result">None</span>
+      </section>
+      <section class="tool-panel">
+        <h2>Scan result</h2>
+        <output id="qr-result" aria-live="polite">Waiting for an image.</output>
+      </section>
     </div>
     <script type="module" src="qr_code.js"></script>
+  </main>
 </body>
-
 </html>

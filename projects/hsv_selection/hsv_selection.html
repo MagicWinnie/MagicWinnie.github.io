@@ -1,128 +1,115 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function (m, e, t, r, i, k, a) {
-            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
-            m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-        })
-            (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-        ym(75234805, "init", {
-            clickmap: true,
-            trackLinks: true,
-            accurateTrackBounce: true
-        });
-    </script>
-    <noscript>
-        <div><img src="https://mc.yandex.ru/watch/75234805" style="position:absolute; left:-9999px;" alt="" /></div>
-    </noscript>
-    <!-- /Yandex.Metrika counter -->
-
-    <link rel="stylesheet" href="hsv_selection.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Overpass" type="text/css" charset="utf-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Dmitriy Okoneshnikov</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adjust hue, saturation, and value thresholds and preview the mask on an uploaded image.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/hsv_selection/hsv_selection.html">
+  <link rel="stylesheet" href="../../index.css">
+  <title>HSV Selection · Dmitrii Okoneshnikov</title>
 </head>
-
 <body>
-    <div class="navbar">
-        <a href="../../index.html">Home</a>
-        <div class="dropdown">
-            <button class="dropbtn">Projects</button>
-            <div class="dropdown-content">
-                <a href="hsv_selection.html">HSV Selection</a>
-                <a href="../aruco_generation/aruco_generation.html">Aruco Generation</a>
-                <a href="../qr_code/qr_code.html">QR Code</a>
-                <a href="../food_recognition/FoodRecognition.html">Food Recognition</a>
-                <!-- <a href="../image_morphing/image_morphing.html">Image Morphing</a> -->
-            </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html" aria-current="location">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
     </div>
-    <h3>Online HSV Parameters Selection Tool!</h3>
-    <h4 id="loading_text">This tool uses OpenCV so wait while it loads. It accepts only images. Reload the page if you have uploaded not an image file!</h4>
-    <br class="unselectable">
-    <div class="caption_open">Open the image <input type="file" id="fileInput" name="file" accept="image/png, image/gif, image/jpeg"/></div>
-    <div class="container">
-        <div class="column">
-            <h4 id="caption" class="unselectable">Original image</h4>
-            <img id="imageSrc" onerror="this.style.display='none'" />
-        </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">HSV</h4>
-            <canvas id="hsvOutput" />
-        </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">Mask</h4>
-            <canvas id="maskOutput" />
-        </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">Bitwise and</h4>
-            <canvas id="bitwiseandOutput" />
-        </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">Change Hue, Saturation and Value ranges</h4>
-            <div id="trackbars">
-                <div class="wrapper">
-                    <b class="unselectable">H low</b>
-                    <input type="range" id="h_low" disabled value="0" min="0" max="180" step="1">
-                    <input id="out_h_low" class="unselectable" type="number" min="0" max="180"
-                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-                </div>
-
-                <div class="wrapper">
-                    <b class="unselectable">S low</b>
-                    <input type="range" id="s_low" disabled value="0" min="0" max="255" step="1">
-                    <input id="out_s_low" class="unselectable" type="number" min="0" max="255"
-                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-                </div>
-
-                <div class="wrapper">
-                    <b class="unselectable">V low</b>
-                    <input type="range" id="v_low" disabled value="0" min="0" max="255" step="1">
-                    <input id="out_v_low" class="unselectable" type="number" min="0" max="255"
-                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-                </div>
-
-                <br class="unselectable">
-
-                <div class="wrapper">
-                    <b class="unselectable">H high</b>
-                    <input type="range" id="h_high" disabled value="180" min="0" max="180" step="1">
-                    <input id="out_h_high" class="unselectable" type="number" min="0" max="180"
-                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-                </div>
-
-                <div class="wrapper">
-                    <b class="unselectable">S high</b>
-                    <input type="range" id="s_high" disabled value="255" min="0" max="255" step="1">
-                    <input id="out_s_high" class="unselectable" type="number" min="0" max="255"
-                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-                </div>
-
-                <div class="wrapper">
-                    <b class="unselectable">V high</b>
-                    <input type="range" id="v_high" disabled value="255" min="0" max="255" step="1">
-                    <input id="out_v_high" class="unselectable" type="number" min="0" max="255"
-                        onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-                </div>
+  </header>
+  <main id="main" class="page" tabindex="-1"><a class="back-link" href="../../tools.html">← Engineering tools</a>
+    <header class="page-intro">
+      <h1>HSV Selection</h1>
+      <p class="lede">Adjust hue, saturation, and value thresholds and preview the mask on an uploaded image.</p>
+    </header>
+    <div class="tool-workspace">
+      <p class="tool-status" id="loading_text" role="status">Loading OpenCV…</p>
+      <div class="tool-file">
+        <label for="fileInput">Choose a PNG or JPEG</label>
+        <input type="file" id="fileInput" name="file" accept="image/png,image/jpeg">
+      </div>
+      <div class="tool-split">
+        <section class="tool-panel">
+          <h2>Image previews</h2>
+          <div class="image-previews">
+            <figure><figcaption>Original</figcaption><div><img id="imageSrc" alt="Uploaded image"></div></figure>
+            <figure><figcaption>HSV</figcaption><div><canvas id="hsvOutput" aria-label="HSV image"></canvas></div></figure>
+            <figure><figcaption>Mask</figcaption><div><canvas id="maskOutput" aria-label="Threshold mask"></canvas></div></figure>
+            <figure><figcaption>Masked image</figcaption><div><canvas id="bitwiseandOutput" aria-label="Masked image"></canvas></div></figure>
+          </div>
+        </section>
+        <div class="tool-controls">
+          <section class="tool-panel">
+            <h2>HSV thresholds</h2>
+            <fieldset>
+              <legend>Lower bound</legend>
+              <div class="range-control">
+              <label for="h_low">H</label>
+              <input type="range" id="h_low" min="0" max="180" value="0" disabled
+                     aria-label="Hue low">
+              <input type="number" id="out_h_low" min="0" max="180" value="0"
+                     aria-label="Hue low value">
             </div>
+              <div class="range-control">
+              <label for="s_low">S</label>
+              <input type="range" id="s_low" min="0" max="255" value="0" disabled
+                     aria-label="Saturation low">
+              <input type="number" id="out_s_low" min="0" max="255" value="0"
+                     aria-label="Saturation low value">
+            </div>
+              <div class="range-control">
+              <label for="v_low">V</label>
+              <input type="range" id="v_low" min="0" max="255" value="0" disabled
+                     aria-label="Value low">
+              <input type="number" id="out_v_low" min="0" max="255" value="0"
+                     aria-label="Value low value">
+            </div>
+            </fieldset>
+            <fieldset>
+              <legend>Upper bound</legend>
+              <div class="range-control">
+              <label for="h_high">H</label>
+              <input type="range" id="h_high" min="0" max="180" value="180" disabled
+                     aria-label="Hue high">
+              <input type="number" id="out_h_high" min="0" max="180" value="180"
+                     aria-label="Hue high value">
+            </div>
+              <div class="range-control">
+              <label for="s_high">S</label>
+              <input type="range" id="s_high" min="0" max="255" value="255" disabled
+                     aria-label="Saturation high">
+              <input type="number" id="out_s_high" min="0" max="255" value="255"
+                     aria-label="Saturation high value">
+            </div>
+              <div class="range-control">
+              <label for="v_high">V</label>
+              <input type="range" id="v_high" min="0" max="255" value="255" disabled
+                     aria-label="Value high">
+              <input type="number" id="out_v_high" min="0" max="255" value="255"
+                     aria-label="Value high value">
+            </div>
+            </fieldset>
+          </section>
+          <section class="tool-panel">
+            <h2>Export ranges</h2>
+            <div class="tool-field">
+              <label for="add_inp">Range name</label>
+              <input id="add_inp" type="text">
+            </div>
+            <div class="tool-actions">
+              <button id="add_btn" type="button">Add range</button>
+              <a id="exportJSON" href="#exportJSON" onclick="handleDownloadClick(this);">Download JSON</a>
+            </div>
+          </section>
         </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">Export</h4>
-            <input id="add_inp" type="text"></input><br>
-            <button id="add_btn" class="button">Add the values</button><br>
-            <a id="exportJSON" onclick="handleDownloadClick(this);" class="button">Download JSON</a>
-        </div>
+      </div>
     </div>
     <script src="hsv_selection.js"></script>
-    <!-- <script async src="https://docs.opencv.org/4.5.2/opencv.js" onload="onOpenCvReady();" type="text/javascript"> -->
     <script async src="../opencv.js" onload="onOpenCvReady();"></script>
+  </main>
 </body>
-
 </html>

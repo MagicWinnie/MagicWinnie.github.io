@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Telegram bot prototype that identified food in photos and estimated calories from portion size.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/food-recognition/">
+  <link rel="stylesheet" href="../../index.css">
+  <title>Food Recognition · Dmitrii Okoneshnikov</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/" aria-current="location">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <article class="case-study">
+      <header class="page-intro">
+        <a class="back-link" href="../">← All projects</a>
+        <p class="eyebrow">Computer Vision <span aria-hidden="true">·</span> 2021–2022</p>
+        <h1>Food Recognition</h1>
+        <p class="lede">A Telegram bot prototype that identified food in photos and estimated calories from portion size.</p>
+        <p class="context">School research project · International Scientific Student Conference</p>
+      </header>
+      <div class="case-layout">
+        <div class="reading">
+          <section><h2>Problem</h2><p>We wanted to see whether a photo could provide a rough calorie estimate. The prototype had to identify each food item, separate it from the background, and estimate its portion size.</p></section>
+          <section><h2>Architecture</h2><p>Mask R-CNN predicts a class and pixel mask for each detected item. The prototype estimates portion size from the apparent size in the image. When a hand is visible next to the food, it can use the hand as a scale reference. The bot combines the estimate with nutrition data from public sources.</p>
+            <figure class="flow">
+              <figcaption>System overview</figcaption>
+              <ol><li>Photo sent to bot</li><li>Mask R-CNN segmentation</li><li>Portion size estimate</li><li>Calorie estimate</li></ol>
+            </figure>
+          </section>
+          <section><h2>My contributions</h2>
+            <ul><li>Helped build the prototype and assembled a dataset from existing collections and images gathered with a custom script.</li><li>Tried building a model from scratch, then trained an existing Mask R-CNN implementation when the first approach gave poor results.</li><li>Built the Telegram bot and the workflow for estimating portion sizes and calories.</li></ul>
+          </section>
+          <section><h2>Results and scope</h2><p>The 2022 project report lists 1,735 training images and 248 validation images across 16 classes and reports approximately 0.60 intersection over union (IoU) for food recognition. One test misclassified a cup of tea as chocolate. Portion estimates depended on the scale available in the photo. The project received second prize in the school section of ISSC 2021.</p></section>
+          <section><h2>Example predictions</h2><div class="project-images">
+            <figure>
+              <img src="../food_recognition/images/2.png" width="1185" height="1184" alt="Apple outlined by a blue segmentation mask, labeled apple with a score of 0.910." loading="lazy">
+              <figcaption>A correctly classified apple with its predicted mask.</figcaption>
+            </figure>
+            <figure>
+              <img src="../food_recognition/images/4.jpg" width="459" height="459" alt="Cup of tea outlined by a yellow segmentation mask, labeled chocolate with a score of 0.485." loading="lazy">
+              <figcaption>A cup of tea misclassified as chocolate.</figcaption>
+            </figure></div></section>
+        </div>
+        <aside class="case-aside">
+          <div class="panel"><h2>Technology stack</h2><ul class="technology-list"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>OpenCV</li><li>Mask R-CNN</li><li>Telegram Bot API</li></ul></div>
+          <div class="panel"><h2>Related links</h2><ul class="related"><li><a href="https://www.nsu.ru/upload/iblock/516/МНСК-21%20шк.%20секция%20в%20библ-ку.pdf">2021 conference proceedings (PDF, p. 231)</a></li><li><a href="../../research.html#food-recognition">Research summary</a></li></ul></div>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

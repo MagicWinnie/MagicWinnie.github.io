@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A prototype for assistive text entry using EEG signals and machine learning.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/p300-brain-computer-interface/">
+  <link rel="stylesheet" href="../../index.css">
+  <title>P300 Brain–Computer Interface · Dmitrii Okoneshnikov</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/" aria-current="location">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <article class="case-study">
+      <header class="page-intro">
+        <a class="back-link" href="../">← All projects</a>
+        <p class="eyebrow">Signal Processing &amp; ML <span aria-hidden="true">·</span> 2020</p>
+        <h1>P300 Brain–Computer Interface</h1>
+        <p class="lede">A prototype for assistive text entry using EEG signals and machine learning.</p>
+        <p class="context">NTI Olympiad · Neurotechnology and Cognitive Sciences</p>
+      </header>
+      <div class="case-layout">
+        <div class="reading">
+          <section><h2>Problem</h2><p>For the school track, we explored whether a participant could select characters on a screen through brain activity recorded during visual stimulation.</p></section>
+          <section><h2>Architecture</h2><p>Multichannel EEG acquisition was synchronized to a character matrix with a photodiode. The prototype combined features from repeated EEG responses with an SVM that predicted the selected row and column.</p>
+            <figure class="flow">
+              <figcaption>System overview</figcaption>
+              <ol><li>Visual stimulus and EEG</li><li>Synchronization</li><li>Feature extraction</li><li>Character selection</li></ol>
+            </figure>
+          </section>
+          <section><h2>My contributions</h2>
+            <ul><li>Developed tools in embedded C++ and Python to acquire and filter signals and decode them using thresholds during qualification.</li><li>Contributed to Arduino Due acquisition and stimulus synchronization and studied how brain signals responded to stimuli by averaging recordings.</li></ul>
+          </section>
+          <section><h2>Results and scope</h2><p>I won both the individual and team events in the school track. The text entry system was an experimental competition prototype.</p></section>
+          
+        </div>
+        <aside class="case-aside">
+          <div class="panel"><h2>Technology stack</h2><ul class="technology-list"><li>Python</li><li>C++</li><li>Arduino Due</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>scikit-learn</li></ul></div>
+          <div class="panel"><h2>Related links</h2><ul class="related"><li><a href="https://ntcontest.ru/about/results/results2020/">Official 2020 results</a></li><li><a href="../../awards.html#neuro">Award details</a></li></ul></div>
+        </aside>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

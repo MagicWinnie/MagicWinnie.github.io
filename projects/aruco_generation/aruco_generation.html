@@ -1,67 +1,66 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="aruco_generation.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Overpass" type="text/css" charset="utf-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Dmitriy Okoneshnikov</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a dictionary and marker ID, preview the marker, and download it as an SVG.">
+  <meta name="theme-color" content="#1d1b18">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://magicwinnie.github.io/projects/aruco_generation/aruco_generation.html">
+  <link rel="stylesheet" href="../../index.css">
+  <title>ArUco Generation · Dmitrii Okoneshnikov</title>
 </head>
-
 <body>
-    <div class="navbar">
-        <a href="../../index.html">Home</a>
-        <div class="dropdown">
-            <button class="dropbtn">Projects</button>
-            <div class="dropdown-content">
-                <a href="../hsv_selection/hsv_selection.html">HSV Selection</a>
-                <a href="aruco_generation.html">Aruco Generation</a>
-                <a href="../qr_code/qr_code.html">QR Code</a>
-                <a href="../food_recognition/FoodRecognition.html">Food Recognition</a>
-                <!-- <a href="../image_morphing/image_morphing.html">Image Morphing</a> -->
-            </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail-inner">
+      <a class="brand" href="../../">Dmitrii Okoneshnikov</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../projects/">Projects</a><a href="../../experience.html">Experience</a><a href="../../awards.html">Awards</a><a href="../../research.html">Research</a><a href="../../tools.html" aria-current="location">Engineering tools</a>
+      </nav>
+      <nav class="contact-nav" aria-label="Contact"><ul class="link-list"><li><a href="https://github.com/MagicWinnie">GitHub</a></li><li><a href="https://www.linkedin.com/in/dmitrii-okoneshnikov/">LinkedIn</a></li><li><a href="mailto:d.okoneshnikov@proton.me">Email</a></li></ul></nav>
     </div>
-    <h3>Online AruCo Generation Tool!</h3>
-    <h4 id="loading_text">This generator uses OpenCV so wait while it loads.</h4>
-    <div class="container">
-        <div class="column">
-            <h4 id="caption" class="unselectable">Parameters</h4>
-            <div class="field">
-				<label for="dictionary" class="unselectable">Dictionary:</label>
-				<select name="dict" id="dictionary">
-                    <option value="orig" data-width="5" data-height="5">Aruco Original</option>
-                    <option selected value="4x4" data-width="4" data-height="4">4x4</option>
-                    <option value="5x5" data-width="5" data-height="5">5x5</option>
-                    <option value="6x6" data-width="6" data-height="6">6x6</option>
-                    <option value="7x7" data-width="7" data-height="7">7x7</option>
-				</select>
-			</div>
-
-            <div class="field">
-                <label for="id_aruco" class="unselectable">Aruco ID:</label>
-                <input id="id_aruco" class="unselectable" type="number" min="0" max="999" onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-			</div>
-
-            <div class="field">
-                <label for="size_aruco" class="unselectable">Size, MM:</label>
-                <input id="size_aruco" class="unselectable" type="number" min="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57"></output>
-			</div>
-        </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">Aruco</h4>
-            <canvas id="aruco"/>
-        </div>
-        <div class="column">
-            <h4 id="caption" class="unselectable">Export</h4>
-            <a id="downloadSVG" onclick="handleDownloadClick(this);" class="button">Download SVG</a>
-        </div>
+  </header>
+  <main id="main" class="page" tabindex="-1"><a class="back-link" href="../../tools.html">← Engineering tools</a>
+    <header class="page-intro">
+      <h1>ArUco Generation</h1>
+      <p class="lede">Choose a dictionary and marker ID, preview the marker, and download it as an SVG.</p>
+    </header>
+    <div class="tool-workspace">
+      <p class="tool-status" id="loading_text" role="status">Loading OpenCV…</p>
+      <div class="tool-split marker-tool">
+        <section class="tool-panel">
+          <h2>Marker settings</h2>
+          <div class="tool-field">
+            <label for="dictionary">Dictionary</label>
+            <select name="dict" id="dictionary">
+              <option value="orig" data-width="5" data-height="5">ArUco Original</option>
+              <option selected value="4x4" data-width="4" data-height="4">4 × 4</option>
+              <option value="5x5" data-width="5" data-height="5">5 × 5</option>
+              <option value="6x6" data-width="6" data-height="6">6 × 6</option>
+              <option value="7x7" data-width="7" data-height="7">7 × 7</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="id_aruco">Marker ID</label>
+            <input id="id_aruco" type="number" min="0" max="999">
+          </div>
+          <div class="tool-field">
+            <label for="size_aruco">Print size (mm)</label>
+            <input id="size_aruco" type="number" min="1" max="1000000">
+          </div>
+          <div class="tool-actions">
+            <a id="downloadSVG" href="#downloadSVG" onclick="handleDownloadClick(this);">Download SVG</a>
+          </div>
+        </section>
+        <section class="tool-panel">
+          <h2>Preview</h2>
+          <div class="marker-preview"><canvas id="aruco" aria-label="Generated ArUco marker"></canvas></div>
+        </section>
+      </div>
     </div>
     <script src="aruco_generation.js"></script>
-    <!-- <script async src="https://docs.opencv.org/4.5.2/opencv.js" onload="onOpenCvReady();" type="text/javascript"> -->
     <script async src="../opencv.js" onload="onOpenCvReady();"></script>
+  </main>
 </body>
-
 </html>
