@@ -329,6 +329,17 @@ def build_tools():
     write_page("tools.html", "Engineering tools", description, body + "</div>", "Engineering tools")
 
 
+def build_not_found():
+    body = """
+    <header class="page-intro">
+      <p class="eyebrow">404</p>
+      <h1>Page not found</h1>
+      <p class="lede">The link may be out of date, or the address may contain a typo.</p>
+    </header>
+    <a href="/">Back to the homepage <span aria-hidden="true">→</span></a>"""
+    write_page("404.html", "Page not found", "The requested page could not be found.", body, root="/")
+
+
 if __name__ == "__main__":
     build_home()
     build_projects()
@@ -336,3 +347,4 @@ if __name__ == "__main__":
     build_awards()
     build_research()
     build_tools()
+    build_not_found()
