@@ -144,10 +144,10 @@ PROJECTS = [
             ("Research summary", "../../research.html#food-recognition"),
         ],
         images=[
-            ("../food_recognition/images/2.png", 1185, 1184,
+            ("images/2.png", 1185, 1184,
              "Apple outlined by a blue segmentation mask, labeled apple with a score of 0.910.",
              "A correctly classified apple with its predicted mask."),
-            ("../food_recognition/images/4.jpg", 459, 459,
+            ("images/4.jpg", 459, 459,
              "Cup of tea outlined by a yellow segmentation mask, labeled chocolate with a score of 0.485.",
              "A cup of tea misclassified as chocolate."),
         ],
