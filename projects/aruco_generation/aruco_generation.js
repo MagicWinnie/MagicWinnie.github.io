@@ -1,146 +1,97 @@
-// buttons
+const settings = document.getElementById('aruco-settings');
+const family = document.getElementById('dictionary');
+const dictionarySize = document.getElementById('dictionary-size');
+const dictionarySizeField = document.getElementById('dictionary-size-field');
+const markerId = document.getElementById('id_aruco');
+const markerWidth = document.getElementById('size_aruco');
+const preview = document.getElementById('aruco');
+const download = document.getElementById('downloadSVG');
+const statusMessage = document.getElementById('aruco-status');
+const sizes = [50, 100, 250, 1000];
 
-var bits = new Array();
+function updateMarker() {
+    const isOriginal = family.value === 'orig';
+    const automatic = dictionarySize.value === 'auto';
+    const id = markerId.valueAsNumber;
+    const width = markerWidth.valueAsNumber;
+    const maxId = isOriginal ? 1023 : (automatic ? sizes.at(-1) : Number(dictionarySize.value)) - 1;
+    dictionarySize.disabled = isOriginal;
+    dictionarySizeField.hidden = isOriginal;
+    markerId.max = maxId;
+    const validId = markerId.validity.valid && Number.isInteger(id);
+    const validWidth = markerWidth.validity.valid && Number.isInteger(width);
+    markerId.setAttribute('aria-invalid', String(!validId));
+    markerWidth.setAttribute('aria-invalid', String(!validWidth));
+    download.hidden = true;
+    download.removeAttribute('href');
+    preview.hidden = true;
 
-function handleDownloadClick(el) {
-    // console.log(bits);
+    if (!validId) {
+        statusMessage.textContent = 'Enter a marker ID from 0 to ' + maxId + '.';
+        return;
+    }
+    if (!validWidth) {
+        statusMessage.textContent = 'Enter a whole marker width from 1 to 1,000,000 mm.';
+        return;
+    }
 
-    width = document.getElementById('size_aruco').value.toString();
-    
-    let data = '<svg viewBox="0 0 ' + bits[0] + ' ' + bits[0] + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="' + width + 'mm" height="' + width + 'mm">';
-    data += '<rect x="0" y="0" width="' + width +'" height="' + width + '" fill="black"></rect>';
-    i = 0; // y
-    j = 0; // x
-    for (k = 1; k < bits[0] * bits[0]; k++)
-    {
-        color = "black";
-        if (bits[k])
-        {
-            color = "white";
+    const capacity = automatic ? sizes.find(size => id < size) : Number(dictionarySize.value);
+    const dictionary = isOriginal ? 'DICT_ARUCO_ORIGINAL' : 'DICT_' + family.value.toUpperCase() + '_' + capacity;
+    const cells = Number(family.selectedOptions[0].dataset.cells) + 2;
+    let marker;
+    let cvDictionary;
+
+    try {
+        marker = new cv.Mat();
+        cvDictionary = cv.getPredefinedDictionary(cv[dictionary]);
+        cv.generateImageMarker(cvDictionary, id, cells, marker, 1);
+        const whiteCells = [];
+        for (let y = 0; y < cells; y++) {
+            for (let x = 0; x < cells; x++) {
+                if (marker.ucharPtr(y, x)[0] > 127) whiteCells.push([x, y]);
+            }
         }
-        // console.log(j, i, color)
-        data += '<rect width="1" height="1" x="' + j.toString() +'" y="' + i.toString() + '" fill="' + color + '"></rect>';
-        
-        if (j >= bits[0] - 1)
-        {
-            j = 0; 
-            i++;
-        } else {
-            j++;
-        }
-    }
-    data += '</svg>';
-    el.setAttribute("href", 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data));
-    el.setAttribute("download", "aruco.svg");
-};
 
-document.getElementById("dictionary").oninput = function () {
-    bits = new Array();
-    runner();
-}
-
-document.getElementById("id_aruco").oninput = function () {
-    bits = new Array();
-    if (parseInt(this.value) > 999) {
-        this.value = 999;
-    } else if (parseInt(this.value) < 0) {
-        this.value = 0;
-    }
-    runner();
-}
-document.getElementById("size_aruco").oninput = function () {
-    bits = new Array();
-    if (parseInt(this.value) > 1000000) {
-        this.value = 1000000;
-    } else if (parseInt(this.value) < 0) {
-        this.value = 0;
-    }
-    runner();
-}
-
-function chooseDict(d, s) {
-    if (d == "4x4") {
-        if (s < 50) return cv.DICT_4X4_50;
-        else if (s < 100) return cv.DICT_4X4_100;
-        else if (s < 250) return cv.DICT_4X4_250;
-        else return cv.DICT_4X4_1000;
-    } else if (d == "5x5") {
-        if (s < 50) return cv.DICT_5X5_50;
-        else if (s < 100) return cv.DICT_5X5_100;
-        else if (s < 250) return cv.DICT_5X5_250;
-        else return cv.DICT_5X5_1000;
-    } else if (d == "6x6") {
-        if (s < 50) return cv.DICT_6X6_50;
-        else if (s < 100) return cv.DICT_6X6_100;
-        else if (s < 250) return cv.DICT_6X6_250;
-        else return cv.DICT_6X6_1000;
-    } else if (d == "7x7") {
-        if (s < 50) return cv.DICT_7X7_50;
-        else if (s < 100) return cv.DICT_7X7_100;
-        else if (s < 250) return cv.DICT_7X7_250;
-        else return cv.DICT_7X7_1000;
-    } else {
-        return cv.DICT_ARUCO_ORIGINAL;
+        drawPreview(cells, whiteCells);
+        const whiteSquares = whiteCells.map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="white"/>`).join('');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cells} ${cells}" width="${width}mm" height="${width}mm" shape-rendering="crispEdges"><rect width="${cells}" height="${cells}" fill="black"/>${whiteSquares}</svg>`;
+        download.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        preview.hidden = false;
+        download.hidden = false;
+        const lastId = isOriginal ? maxId : capacity - 1;
+        statusMessage.textContent = 'Using ' + dictionary + ' (IDs 0–' + lastId + ').';
+    } catch (error) {
+        statusMessage.textContent = 'Could not generate this marker. Check the dictionary and marker ID.';
+    } finally {
+        marker?.delete();
+        cvDictionary?.delete();
     }
 }
 
-function runner() {
-    bits = new Array();
-
-    id = parseInt(document.getElementById('id_aruco').value);
-    dict = document.getElementById('dictionary').value;
-    size = parseInt(document.getElementById('size_aruco').value);
-    widthIMG = 200;
-
-    markerImage = new cv.Mat();
-    dictionary = new cv.Dictionary(chooseDict(dict, id));
-    cv.drawMarker(dictionary, id, widthIMG, markerImage, 1);
-
-    let s = new cv.Scalar(255, 255, 255, 255);
-    cv.copyMakeBorder(markerImage, markerImage, 15, 15, 15, 15, cv.BORDER_CONSTANT, s);
-    cv.imshow("aruco", markerImage);
-
-
-    // getting bits
-    width = 4 + 2;
-
-    if (dict == "orig" || dict == "5x5") {
-        width = 5 + 2;
-    } else if (dict == "6x6") {
-        width = 6 + 2;
-    } else if (dict == "7x7") {
-        width = 7 + 2;
+function drawPreview(cells, whiteCells) {
+    const cellSize = Math.floor(200 / cells);
+    const markerSize = cells * cellSize;
+    const margin = 15;
+    preview.width = preview.height = markerSize + 2 * margin;
+    const context = preview.getContext('2d');
+    context.fillStyle = 'white';
+    context.fillRect(0, 0, preview.width, preview.height);
+    context.fillStyle = 'black';
+    context.fillRect(margin, margin, markerSize, markerSize);
+    context.fillStyle = 'white';
+    for (const [x, y] of whiteCells) {
+        context.fillRect(margin + x * cellSize, margin + y * cellSize, cellSize, cellSize);
     }
-
-    delta = Math.round(widthIMG/width);
-    let temp1 = new cv.Mat();
-    //let temp1 = new cv.Mat(width, width, cv.CV_8U);
-    //cv.resize(markerImage, temp1, new cv.Size(width, width), 0, 0, cv.INTER_AREA);
-    cv.drawMarker(dictionary, id, width, temp1, 1);
-    // cv.resize(temp1, markerImage, new cv.Size(200, 200), 0, 0, cv.INTER_AREA);
-    bits.push(width);
-
-    for (i = 0; i < width; i += 1) {
-        for (j = 0; j < width; j += 1) {
-            bits.push(Math.round(temp1.ucharPtr(i, j)[0]/255));
-            /*if (temp1.ucharPtr(i, j)[0] < 255/2) {
-                bits.push(0);
-            } else {
-                bits.push(255);
-            }*/
-        }
-    }
-
-    //cv.imshow('aruco', markerImage);
-    temp1.delete(); markerImage.delete(); dictionary.delete();
 }
 
-// on opencv ready
+settings.addEventListener('input', updateMarker);
+
 function onOpenCvReady() {
-    document.getElementById("id_aruco").value = 0;
-    document.getElementById("size_aruco").value = 200;
-
-    document.getElementById("loading_text").outerHTML = "";
-    
-    runner();
+    if (typeof cv.getPredefinedDictionary !== 'function' || typeof cv.generateImageMarker !== 'function') {
+        document.getElementById('loading_text').textContent = 'ArUco is unavailable in this OpenCV build.';
+        return;
+    }
+    document.getElementById('loading_text').hidden = true;
+    settings.disabled = false;
+    updateMarker();
 }

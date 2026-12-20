@@ -31,36 +31,49 @@
       <div class="tool-split marker-tool">
         <section class="tool-panel">
           <h2>Marker settings</h2>
-          <div class="tool-field">
-            <label for="dictionary">Dictionary</label>
-            <select name="dict" id="dictionary">
-              <option value="orig" data-width="5" data-height="5">ArUco Original</option>
-              <option selected value="4x4" data-width="4" data-height="4">4 × 4</option>
-              <option value="5x5" data-width="5" data-height="5">5 × 5</option>
-              <option value="6x6" data-width="6" data-height="6">6 × 6</option>
-              <option value="7x7" data-width="7" data-height="7">7 × 7</option>
-            </select>
-          </div>
-          <div class="tool-field">
-            <label for="id_aruco">Marker ID</label>
-            <input id="id_aruco" type="number" min="0" max="999">
-          </div>
-          <div class="tool-field">
-            <label for="size_aruco">Print size (mm)</label>
-            <input id="size_aruco" type="number" min="1" max="1000000">
-          </div>
+          <fieldset id="aruco-settings" disabled>
+            <div class="tool-field">
+              <label for="dictionary">Marker family</label>
+              <select id="dictionary">
+                <option value="orig" data-cells="5">ArUco Original</option>
+                <option selected value="4x4" data-cells="4">4 × 4</option>
+                <option value="5x5" data-cells="5">5 × 5</option>
+                <option value="6x6" data-cells="6">6 × 6</option>
+                <option value="7x7" data-cells="7">7 × 7</option>
+              </select>
+            </div>
+            <div class="tool-field" id="dictionary-size-field">
+              <label for="dictionary-size">Markers in dictionary</label>
+              <select id="dictionary-size">
+                <option value="auto" selected>Automatic</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="250">250</option>
+                <option value="1000">1,000</option>
+              </select>
+            </div>
+            <div class="tool-field">
+              <label for="id_aruco">Marker ID</label>
+              <input id="id_aruco" type="number" min="0" max="999" value="0" required aria-describedby="aruco-status">
+            </div>
+            <div class="tool-field">
+              <label for="size_aruco">Marker width (mm)</label>
+              <input id="size_aruco" type="number" min="1" max="1000000" value="200" required aria-describedby="aruco-status">
+            </div>
+          </fieldset>
+          <p class="tool-status" id="aruco-status" role="status"></p>
           <div class="tool-actions">
-            <a id="downloadSVG" href="#downloadSVG" onclick="handleDownloadClick(this);">Download SVG</a>
+            <a id="downloadSVG" download="aruco.svg" hidden>Download SVG</a>
           </div>
         </section>
         <section class="tool-panel">
           <h2>Preview</h2>
-          <div class="marker-preview"><canvas id="aruco" aria-label="Generated ArUco marker"></canvas></div>
+          <div class="marker-preview"><canvas id="aruco" aria-label="Generated ArUco marker" hidden></canvas></div>
         </section>
       </div>
     </div>
     <script src="aruco_generation.js"></script>
-    <script async src="../opencv.js" onload="onOpenCvReady();"></script>
+    <script src="../opencv-loader.js"></script>
   </main>
 </body>
 </html>

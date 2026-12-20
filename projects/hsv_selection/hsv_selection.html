@@ -30,8 +30,9 @@
       <p class="tool-status" id="loading_text" role="status">Loading OpenCV…</p>
       <div class="tool-file">
         <label for="fileInput">Choose a PNG or JPEG</label>
-        <input type="file" id="fileInput" name="file" accept="image/png,image/jpeg">
+        <input type="file" id="fileInput" name="file" accept="image/png,image/jpeg" disabled>
       </div>
+      <p class="tool-status" id="hsv-image-status" role="status"></p>
       <div class="tool-split">
         <section class="tool-panel">
           <h2>Image previews</h2>
@@ -45,71 +46,78 @@
         <div class="tool-controls">
           <section class="tool-panel">
             <h2>HSV thresholds</h2>
-            <fieldset>
-              <legend>Lower bound</legend>
-              <div class="range-control">
+            <fieldset id="hsv-controls" disabled>
+              <fieldset>
+                <legend>Lower bound</legend>
+                <div class="range-control">
               <label for="h_low">H</label>
-              <input type="range" id="h_low" min="0" max="180" value="0" disabled
+              <input type="range" id="h_low" min="0" max="180" value="0"
                      aria-label="Hue low">
               <input type="number" id="out_h_low" min="0" max="180" value="0"
                      aria-label="Hue low value">
             </div>
-              <div class="range-control">
+                <div class="range-control">
               <label for="s_low">S</label>
-              <input type="range" id="s_low" min="0" max="255" value="0" disabled
+              <input type="range" id="s_low" min="0" max="255" value="0"
                      aria-label="Saturation low">
               <input type="number" id="out_s_low" min="0" max="255" value="0"
                      aria-label="Saturation low value">
             </div>
-              <div class="range-control">
+                <div class="range-control">
               <label for="v_low">V</label>
-              <input type="range" id="v_low" min="0" max="255" value="0" disabled
+              <input type="range" id="v_low" min="0" max="255" value="0"
                      aria-label="Value low">
               <input type="number" id="out_v_low" min="0" max="255" value="0"
                      aria-label="Value low value">
             </div>
-            </fieldset>
-            <fieldset>
-              <legend>Upper bound</legend>
-              <div class="range-control">
+              </fieldset>
+              <fieldset>
+                <legend>Upper bound</legend>
+                <div class="range-control">
               <label for="h_high">H</label>
-              <input type="range" id="h_high" min="0" max="180" value="180" disabled
+              <input type="range" id="h_high" min="0" max="180" value="180"
                      aria-label="Hue high">
               <input type="number" id="out_h_high" min="0" max="180" value="180"
                      aria-label="Hue high value">
             </div>
-              <div class="range-control">
+                <div class="range-control">
               <label for="s_high">S</label>
-              <input type="range" id="s_high" min="0" max="255" value="255" disabled
+              <input type="range" id="s_high" min="0" max="255" value="255"
                      aria-label="Saturation high">
               <input type="number" id="out_s_high" min="0" max="255" value="255"
                      aria-label="Saturation high value">
             </div>
-              <div class="range-control">
+                <div class="range-control">
               <label for="v_high">V</label>
-              <input type="range" id="v_high" min="0" max="255" value="255" disabled
+              <input type="range" id="v_high" min="0" max="255" value="255"
                      aria-label="Value high">
               <input type="number" id="out_v_high" min="0" max="255" value="255"
                      aria-label="Value high value">
             </div>
+              </fieldset>
+              <button id="hsv-reset" type="button">Reset thresholds</button>
             </fieldset>
+            <p class="tool-status" id="hsv-threshold-status" role="status"></p>
           </section>
           <section class="tool-panel">
             <h2>Export ranges</h2>
-            <div class="tool-field">
-              <label for="add_inp">Range name</label>
-              <input id="add_inp" type="text">
-            </div>
-            <div class="tool-actions">
-              <button id="add_btn" type="button">Add range</button>
-              <a id="exportJSON" href="#exportJSON" onclick="handleDownloadClick(this);">Download JSON</a>
-            </div>
+            <form id="hsv-export">
+              <div class="tool-field">
+                <label for="add_inp">Range name</label>
+                <input id="add_inp" type="text" required>
+              </div>
+              <div class="tool-actions">
+                <button id="add_btn" type="submit" disabled>Save range</button>
+                <a id="exportJSON" download="data.json" hidden>Download JSON</a>
+              </div>
+            </form>
+            <p class="tool-status" id="hsv-export-status" role="status">No ranges saved.</p>
           </section>
         </div>
       </div>
     </div>
     <script src="hsv_selection.js"></script>
-    <script async src="../opencv.js" onload="onOpenCvReady();"></script>
+    <script src="../opencv-loader.js"></script>
   </main>
 </body>
 </html>

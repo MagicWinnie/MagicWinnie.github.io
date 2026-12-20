@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read the QR code in an image from your clipboard.">
+  <meta name="description" content="Read a QR code from an image you choose, drop, or paste.">
   <meta name="theme-color" content="#1d1b18">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://magicwinnie.github.io/projects/qr_code/qr_code.html">
@@ -24,20 +24,25 @@
   <main id="main" class="page" tabindex="-1"><a class="back-link" href="../../tools.html">← Engineering tools</a>
     <header class="page-intro">
       <h1>QR Code Scanner</h1>
-      <p class="lede">Read the QR code in an image from your clipboard.</p>
+      <p class="lede">Read a QR code from an image you choose, drop, or paste.</p>
     </header>
     <div class="tool-workspace qr-tool">
       <section class="tool-panel">
-        <h2>Clipboard image</h2>
+        <h2>Scan an image</h2>
         <div id="paste_area" class="paste-area">
-          <p>Copy an image with a QR code, then paste it on this page.</p>
-          <p><kbd>Ctrl</kbd> + <kbd>V</kbd> or <kbd>⌘</kbd> + <kbd>V</kbd></p>
-          <img id="preview" alt="Pasted image">
+          <div class="tool-field">
+            <label for="qr-file">Choose an image</label>
+            <input id="qr-file" type="file" accept="image/*">
+          </div>
+          <p>You can also drop an image here or paste it with <kbd>Ctrl</kbd> + <kbd>V</kbd> or <kbd>⌘</kbd> + <kbd>V</kbd>.</p>
+          <img id="preview" alt="Image being scanned" hidden>
         </div>
       </section>
       <section class="tool-panel">
         <h2>Scan result</h2>
-        <output id="qr-result" aria-live="polite">Waiting for an image.</output>
+        <p class="tool-status" id="qr-status" role="status">Waiting for an image.</p>
+        <output id="qr-result" aria-live="polite" hidden></output>
+        <button id="qr-copy" type="button" hidden>Copy result</button>
       </section>
     </div>
     <script type="module" src="qr_code.js"></script>
